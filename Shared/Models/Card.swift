@@ -20,10 +20,15 @@ struct Card: Codable, Identifiable, Equatable {
     var id: UUID
     var phrase: String
     var translation: String
+    /// Optional example sentence, shown on the home screen widgets.
+    /// Absent in cards saved before samples existed, which decode as nil.
+    var sample: String?
 
-    init(id: UUID = UUID(), phrase: String, translation: String) {
+    init(id: UUID = UUID(), phrase: String, translation: String, sample: String? = nil) {
         self.id = id
         self.phrase = phrase.lowercasingFirstLetter()
         self.translation = translation.lowercasingFirstLetter()
+        let trimmed = sample?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        self.sample = trimmed.isEmpty ? nil : trimmed
     }
 }

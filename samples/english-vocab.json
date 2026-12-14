@@ -1,12 +1,12 @@
 {
   "name": "English Vocabulary",
   "cards": [
-    { "phrase": "made-up", "translation": "vymyslený" },
-    { "phrase": "Stab", "translation": "pobodať" },
-    { "phrase": "Abandon", "translation": "opustiť, vzdať sa" },
+    { "phrase": "made-up", "translation": "vymyslený", "sample": "That's a made-up story." },
+    { "phrase": "Stab", "translation": "pobodať", "sample": "He was stabbed in the arm." },
+    { "phrase": "Abandon", "translation": "opustiť, vzdať sa", "sample": "She abandoned her car." },
     { "phrase": "Spoil", "translation": "skazit" },
-    { "phrase": "Goofy", "translation": "prasteny, silly" },
+    { "phrase": "Goofy", "translation": "prasteny, silly", "sample": "He has a goofy smile." },
     { "phrase": "Angular", "translation": "hranaty" },
-    { "phrase": "so over", "translation": "exhaused" }
+    { "phrase": "so over", "translation": "exhaused", "sample": "I'm so over this weather." }
   ]
 }

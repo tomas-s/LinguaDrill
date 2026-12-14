@@ -107,11 +107,16 @@ struct SettingsView: View {
                         showingImportError = true
                         return
                     }
+                    if let sample = card.sample, sample.count > 100 {
+                        importError = String(format: String(localized: "Sample for '%@' exceeds the 100 character limit"), card.phrase)
+                        showingImportError = true
+                        return
+                    }
                 }
 
                 let deck = Deck(
                     name: imported.name,
-                    cards: imported.cards.map { Card(phrase: $0.phrase, translation: $0.translation) }
+                    cards: imported.cards.map { Card(phrase: $0.phrase, translation: $0.translation, sample: $0.sample) }
                 )
                 store.addDeck(deck)
             } catch {
@@ -130,4 +135,5 @@ private struct ImportedDeck: Codable {
 private struct ImportedCard: Codable {
     let phrase: String
     let translation: String
+    let sample: String?
 }

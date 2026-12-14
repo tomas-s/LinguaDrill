@@ -557,6 +557,41 @@
         }
       }
     },
+    "Sample" : {
+      "comment" : "Header of the optional example sentence field in the card form.",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázka"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukážka"
+          }
+        }
+      }
+    },
+    "Sample for '%@' exceeds the 100 character limit" : {
+      "comment" : "Import error when a card's sample is too long; the argument is the card's phrase.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázka pro '%@' je delší než 100 znaků"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukážka pre '%@' je dlhšia ako 100 znakov"
+          }
+        }
+      }
+    },
     "Save" : {
       "extractionState" : "stale",
       "localizations" : {

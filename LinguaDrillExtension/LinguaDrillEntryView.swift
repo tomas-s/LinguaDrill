@@ -51,6 +51,16 @@ private struct HomeScreenView: View {
 
     private var textColor: Color { entry.style.text }
 
+    private var hasSample: Bool { entry.sample != nil }
+
+    /// With a sample both sizes tighten up to fit three blocks; the small
+    /// widget also gives the question one line less.
+    private var questionSize: CGFloat {
+        isSmall ? (hasSample ? 22 : 26) : (hasSample ? 28 : 34)
+    }
+    private var questionLines: Int { isSmall ? (hasSample ? 2 : 3) : 2 }
+    private var spacing: CGFloat { isSmall ? (hasSample ? 6 : 10) : (hasSample ? 8 : 14) }
+
     var body: some View {
         if entry.isHidden && !entry.isEmpty {
             // The whole widget reveals the answer. Once revealed the entry has
@@ -72,11 +82,11 @@ private struct HomeScreenView: View {
                     .font(.custom("AvenirNext-Italic", size: 15))
                     .foregroundStyle(textColor)
             } else {
-                VStack(spacing: isSmall ? 10 : 14) {
+                VStack(spacing: spacing) {
                     Text(entry.question)
-                        .font(.custom("AvenirNext-HeavyItalic", size: isSmall ? 26 : 34))
+                        .font(.custom("AvenirNext-HeavyItalic", size: questionSize))
                         .textCase(.uppercase)
-                        .lineLimit(isSmall ? 3 : 2)
+                        .lineLimit(questionLines)
                         .minimumScaleFactor(0.4)
                     // "?" uses the answer's font and color and has no shape of
                     // its own, so it gives away nothing about the hidden text.
@@ -85,6 +95,13 @@ private struct HomeScreenView: View {
                         .lineLimit(2)
                         .minimumScaleFactor(0.6)
                         .contentTransition(.opacity)
+                    if let sample = entry.sample {
+                        Text(sample)
+                            .font(.custom("AvenirNext-Italic", size: isSmall ? 11 : 14))
+                            .lineLimit(isSmall ? 3 : 2)
+                            .minimumScaleFactor(0.6)
+                            .contentTransition(.opacity)
+                    }
                 }
                 .foregroundStyle(textColor)
             }

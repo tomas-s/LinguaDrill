@@ -12,6 +12,9 @@ struct FlashEntry: TimelineEntry {
     var isHidden: Bool = false
     /// Passed to `RevealCardIntent` when the user taps a hidden card.
     var revealKey: String = ""
+    /// The sample to show below the answer, or nil to show none.
+    /// Only the home screen widgets show it; the lock screen ignores it.
+    var sample: String?
     var style: WidgetStyle = .classic
 
     static func empty(at date: Date, style: WidgetStyle = .classic) -> FlashEntry {
@@ -87,13 +90,16 @@ struct CardTimeline {
         case .random: hidesPhrase = schedule.hidesPhrase(atSlot: slot)
         }
         let key = WidgetSettings.revealKey(forSlot: slot)
+        let isHidden = mode != .showAll && key != WidgetSettings.revealedKey
         return FlashEntry(
             date: date,
             question: hidesPhrase ? card.translation : card.phrase,
             answer: hidesPhrase ? card.phrase : card.translation,
             isEmpty: false,
-            isHidden: mode != .showAll && key != WidgetSettings.revealedKey,
+            isHidden: isHidden,
             revealKey: key,
+            // The sample would give the hidden answer away, so it waits for the reveal.
+            sample: isHidden ? nil : card.sample,
             style: style
         )
     }

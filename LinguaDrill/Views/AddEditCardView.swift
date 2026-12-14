@@ -9,10 +9,12 @@ struct AddEditCardView: View {
 
     @State private var phrase = ""
     @State private var translation = ""
+    @State private var sample = ""
     @FocusState private var phraseFocused: Bool
 
     private let phraseLimit = 40
     private let translationLimit = 80
+    private let sampleLimit = 100
 
     private var deck: Deck? {
         store.decks.first { $0.id == deckId }
@@ -72,6 +74,32 @@ struct AddEditCardView: View {
                             .monospacedDigit()
                     }
                 }
+                Section {
+                    HStack(alignment: .top) {
+                        // The placeholder is example card content in the language
+                        // being learned, not interface text, so it is not translated.
+                        TextField(
+                            "Sample",
+                            text: $sample,
+                            prompt: Text(verbatim: "She abandoned her car."),
+                            axis: .vertical
+                        )
+                        .lineLimit(3)
+                        .textInputAutocapitalization(.sentences)
+                        .onChange(of: sample) { newValue in
+                            let capped = newValue.count > sampleLimit
+                                ? String(newValue.prefix(sampleLimit))
+                                : newValue
+                            if capped != sample { sample = capped }
+                        }
+                        Text("\(sample.count)/\(sampleLimit)")
+                            .font(.caption)
+                            .foregroundStyle(sample.count >= sampleLimit ? .red : .secondary)
+                            .monospacedDigit()
+                    }
+                } header: {
+                    Text("Sample")
+                }
             }
             .onAppear { phraseFocused = true }
             .navigationTitle("New Card")
@@ -82,7 +110,7 @@ struct AddEditCardView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         guard var updated = deck else { return }
-                        updated.cards.append(Card(phrase: phrase, translation: translation))
+                        updated.cards.append(Card(phrase: phrase, translation: translation, sample: sample))
                         store.updateDeck(updated)
                         if WidgetSettings.selectedDeckId == deckId {
                             WidgetSettings.startNewRotation()
