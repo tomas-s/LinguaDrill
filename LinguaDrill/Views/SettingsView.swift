@@ -8,6 +8,7 @@ struct SettingsView: View {
 
     @State private var selectedDeckId: UUID? = WidgetSettings.selectedDeckId
     @State private var selectedInterval: CardInterval = WidgetSettings.interval
+    @State private var syncLockAndHome: Bool = WidgetSettings.syncLockAndHome
     @State private var showingImport = false
     @State private var importError: String?
     @State private var showingImportError = false
@@ -41,6 +42,7 @@ struct SettingsView: View {
                             Text(LocalizedStringKey(interval.displayName)).tag(interval)
                         }
                     }
+                    Toggle("Sync Lock & Home Screen", isOn: $syncLockAndHome)
                 }
                 Section("Import") {
                     Button("Import Deck from JSON") {
@@ -51,11 +53,17 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .onChange(of: selectedDeckId) { newValue in
                 WidgetSettings.selectedDeckId = newValue
-                WidgetSettings.currentCardIndex = 0
+                WidgetSettings.startNewRotation()
                 WidgetCenter.shared.reloadAllTimelines()
             }
             .onChange(of: selectedInterval) { newValue in
                 WidgetSettings.interval = newValue
+                WidgetSettings.startNewRotation()
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+            .onChange(of: syncLockAndHome) { newValue in
+                // Keeps the current cycle: home stays on its card, lock moves.
+                WidgetSettings.syncLockAndHome = newValue
                 WidgetCenter.shared.reloadAllTimelines()
             }
             .fileImporter(

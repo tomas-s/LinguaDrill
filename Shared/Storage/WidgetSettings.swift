@@ -46,9 +46,34 @@ enum WidgetSettings {
         set { defaults.set(newValue?.uuidString, forKey: "selectedDeckId") }
     }
 
-    static var currentCardIndex: Int {
-        get { defaults.integer(forKey: "currentCardIndex") }
-        set { defaults.set(newValue, forKey: "currentCardIndex") }
+    /// Seed of the current shuffled rotation. Stored as a string because
+    /// UserDefaults has no UInt64. 0 until the app starts a rotation.
+    static var rotationSeed: UInt64 {
+        get { defaults.string(forKey: "rotationSeed").flatMap(UInt64.init) ?? 0 }
+        set { defaults.set(String(newValue), forKey: "rotationSeed") }
+    }
+
+    /// When the current rotation began. Falls back to the reference date.
+    static var rotationStart: Date {
+        get { defaults.object(forKey: "rotationStart") as? Date ?? Date(timeIntervalSinceReferenceDate: 0) }
+        set { defaults.set(newValue, forKey: "rotationStart") }
+    }
+
+    static var hasRotation: Bool {
+        defaults.string(forKey: "rotationSeed") != nil
+    }
+
+    /// Starts a new shuffled cycle from now. Call when the active deck, its
+    /// cards or the interval change, then reload the widgets.
+    static func startNewRotation() {
+        rotationSeed = UInt64.random(in: .min ... .max)
+        rotationStart = .now
+    }
+
+    /// Whether lock screen and home screen widgets show the same card.
+    static var syncLockAndHome: Bool {
+        get { defaults.object(forKey: "syncLockAndHome") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "syncLockAndHome") }
     }
 
     static var interval: CardInterval {

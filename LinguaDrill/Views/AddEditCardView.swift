@@ -85,7 +85,7 @@ struct AddEditCardView: View {
                         updated.cards.append(Card(phrase: phrase, translation: translation))
                         store.updateDeck(updated)
                         if WidgetSettings.selectedDeckId == deckId {
-                            WidgetSettings.currentCardIndex = 0
+                            WidgetSettings.startNewRotation()
                             WidgetCenter.shared.reloadAllTimelines()
                         }
                         dismiss()

@@ -85,7 +85,7 @@ struct DeckListView: View {
             if WidgetSettings.selectedDeckId == id {
                 WidgetSettings.selectedDeckId = nil
                 activeDeckId = nil
-                WidgetSettings.currentCardIndex = 0
+                WidgetSettings.startNewRotation()
                 WidgetCenter.shared.reloadAllTimelines()
             }
         }

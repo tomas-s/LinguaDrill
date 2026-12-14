@@ -12,7 +12,9 @@
 		06AB5FA2F08C4FE4E595F509 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 96AF0E4FEDA4A6EA13F99518 /* Assets.xcassets */; };
 		2AD44FE25212AE500F514C55 /* LinguaDrillApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83E024057E556B7A02E59AC /* LinguaDrillApp.swift */; };
 		3CBC803AC89A3C744F7BB925 /* AddEditDeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC86A7FF9A20FB7B0548CB6 /* AddEditDeckView.swift */; };
+		3ED04EE15CE5763C3F6F1C63 /* RotationSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC233F102CC27AC936F5C5FE /* RotationSchedule.swift */; };
 		414DCCB286328C8E2FD18A47 /* DeckStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0299763C1BC4EEC4749A65 /* DeckStore.swift */; };
+		45480BB6C9C68F2C91CE67A3 /* RotationSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC233F102CC27AC936F5C5FE /* RotationSchedule.swift */; };
 		4F6B0528ABE0951FB48FD7DB /* WidgetSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E71EE1C5370A78086C6CF0 /* WidgetSettings.swift */; };
 		5180C04680A351D29EFCCDC3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 97A7FE6569B581B74E6F3543 /* Localizable.xcstrings */; };
 		72E6AF99342D5676CE034215 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F3F8F2AE9C2EA4C0911F0A03 /* WidgetKit.framework */; };
@@ -89,6 +91,7 @@
 		B155E90984CF55BAC91424AF /* LinguaDrillExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LinguaDrillExtension.entitlements; sourceTree = "<group>"; };
 		B2752DB0F3F5629EAA1CA3C0 /* DeckDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckDetailView.swift; sourceTree = "<group>"; };
 		C214FF19AD3A63F5446F80C1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		CC233F102CC27AC936F5C5FE /* RotationSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotationSchedule.swift; sourceTree = "<group>"; };
 		E7BCA660F9FBF92A1F27A3C4 /* LinguaDrillShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinguaDrillShortcuts.swift; sourceTree = "<group>"; };
 		F15D5BAED8D6FC40D03FDAB9 /* LinguaDrill.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LinguaDrill.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3F8F2AE9C2EA4C0911F0A03 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -138,6 +141,7 @@
 			children = (
 				563764279557FA249A769549 /* Card.swift */,
 				6C5F849543273158A031E53F /* Deck.swift */,
+				CC233F102CC27AC936F5C5FE /* RotationSchedule.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -330,6 +334,7 @@
 				9115B91800D3722F1483358D /* LinguaDrillBundle.swift in Sources */,
 				DAB8F2A86866EBC715C48AE6 /* LinguaDrillEntryView.swift in Sources */,
 				B9E1DF7C8DA4A302BF05EA23 /* Provider.swift in Sources */,
+				45480BB6C9C68F2C91CE67A3 /* RotationSchedule.swift in Sources */,
 				4F6B0528ABE0951FB48FD7DB /* WidgetSettings.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -350,6 +355,7 @@
 				2AD44FE25212AE500F514C55 /* LinguaDrillApp.swift in Sources */,
 				BC0556D92D0DC5C0AEC519CA /* LinguaDrillShortcuts.swift in Sources */,
 				7A0BE81701A02BAD651BB3D1 /* QuickAddCardView.swift in Sources */,
+				3ED04EE15CE5763C3F6F1C63 /* RotationSchedule.swift in Sources */,
 				D44D48AF3A6D831934B4444B /* SettingsView.swift in Sources */,
 				75D22FC0DE37344181596C3B /* WidgetSettings.swift in Sources */,
 			);

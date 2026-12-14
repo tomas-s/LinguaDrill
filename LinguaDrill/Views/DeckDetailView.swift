@@ -63,7 +63,7 @@ struct DeckDetailView: View {
         updated.cards.remove(atOffsets: offsets)
         store.updateDeck(updated)
         if WidgetSettings.selectedDeckId == deck.id {
-            WidgetSettings.currentCardIndex = 0
+            WidgetSettings.startNewRotation()
             WidgetCenter.shared.reloadAllTimelines()
         }
     }

@@ -591,6 +591,24 @@
         }
       }
     },
+    "Sync Lock & Home Screen" : {
+      "comment" : "Toggle in Settings > Widget: lock and home screen widgets show the same card.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronizovat zamčenou a domovskou obrazovku"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronizovať lock a home screen"
+          }
+        }
+      }
+    },
     "System Default" : {
       "localizations" : {
         "cs" : {
