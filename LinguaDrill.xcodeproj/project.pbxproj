@@ -74,7 +74,7 @@
 		4692CC967481E5C8232F0B0F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4E04A8D6FDD13876ACA80EC2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		563764279557FA249A769549 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
-		5920FA9ACBF3A9DAA65A10AE /* LinguaDrillExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LinguaDrillExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5920FA9ACBF3A9DAA65A10AE /* LinguaDrillExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LinguaDrillExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		6C5F849543273158A031E53F /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
 		702EED5554C6B349AEDCFA8E /* AddCardIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardIntent.swift; sourceTree = "<group>"; };
 		7DCC57ECC1839755D347604D /* AddEditCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditCardView.swift; sourceTree = "<group>"; };
@@ -95,7 +95,7 @@
 		C214FF19AD3A63F5446F80C1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CC233F102CC27AC936F5C5FE /* RotationSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotationSchedule.swift; sourceTree = "<group>"; };
 		E7BCA660F9FBF92A1F27A3C4 /* LinguaDrillShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinguaDrillShortcuts.swift; sourceTree = "<group>"; };
-		F15D5BAED8D6FC40D03FDAB9 /* LinguaDrill.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LinguaDrill.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F15D5BAED8D6FC40D03FDAB9 /* LinguaDrill.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LinguaDrill.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3F8F2AE9C2EA4C0911F0A03 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		FFA6A304A03C58E0CC2D1AF3 /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -281,6 +281,14 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C917215F02EB4C1DADE016C8 = {
+						DevelopmentTeam = 4ZAPJ7C882;
+					};
+					D3DFAA1C38A90638BA256054 = {
+						DevelopmentTeam = 4ZAPJ7C882;
+					};
+				};
 			};
 			buildConfigurationList = 659026066814171158B079D5 /* Build configuration list for PBXProject "LinguaDrill" */;
 			developmentRegion = en;
@@ -380,7 +388,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = LinguaDrillExtension/LinguaDrillExtension.entitlements;
-				DEVELOPMENT_TEAM = 4ZAPJ7C882;
 				INFOPLIST_FILE = LinguaDrillExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -429,7 +436,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 4ZAPJ7C882;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -458,7 +465,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = LinguaDrill/LinguaDrill.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 4ZAPJ7C882;
 				INFOPLIST_FILE = LinguaDrill/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -474,7 +480,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = LinguaDrillExtension/LinguaDrillExtension.entitlements;
-				DEVELOPMENT_TEAM = 4ZAPJ7C882;
 				INFOPLIST_FILE = LinguaDrillExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -493,7 +498,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = LinguaDrill/LinguaDrill.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 4ZAPJ7C882;
 				INFOPLIST_FILE = LinguaDrill/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -541,7 +545,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 4ZAPJ7C882;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
