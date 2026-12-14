@@ -10,10 +10,10 @@ struct LinguaDrillEntryView: View {
         switch family {
         case .systemSmall, .systemMedium:
             HomeScreenView(entry: entry, isSmall: family == .systemSmall)
-                .widgetBackground(homeScreen: true)
+                .containerBackground(entry.style.background, for: .widget)
         default:
             LockScreenView(entry: entry)
-                .widgetBackground(homeScreen: false)
+                .containerBackground(.fill.tertiary, for: .widget)
         }
     }
 }
@@ -49,7 +49,7 @@ private struct HomeScreenView: View {
     let entry: FlashEntry
     let isSmall: Bool
 
-    private let textColor = Color(white: 0.76)
+    private var textColor: Color { entry.style.text }
 
     var body: some View {
         Group {

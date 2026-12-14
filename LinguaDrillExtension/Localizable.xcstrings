@@ -35,6 +35,40 @@
         }
       }
     },
+    "Blush & Burgundy" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Růžová a vínová"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ružová a bordová"
+          }
+        }
+      }
+    },
+    "Classic" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasický"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasický"
+          }
+        }
+      }
+    },
     "Flash Card" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -52,6 +86,108 @@
         }
       }
     },
+    "Forest & Sand" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les a písek"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les a piesok"
+          }
+        }
+      }
+    },
+    "Ivory & Ink" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slonovina a inkoust"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slonovina a atrament"
+          }
+        }
+      }
+    },
+    "Klein Blue" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinova modř"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinova modrá"
+          }
+        }
+      }
+    },
+    "Lavender & Plum" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levandule a švestka"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levanduľa a slivka"
+          }
+        }
+      }
+    },
+    "Mocha Mousse" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mocha"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mocha"
+          }
+        }
+      }
+    },
+    "Navy & Gold" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Námořnická a zlatá"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Námornícka a zlatá"
+          }
+        }
+      }
+    },
     "Opens LinguaDrill to add a new card to your active deck." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -65,6 +201,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvorí LinguaDrill a pridá novú kartu do aktívneho balíčka."
+          }
+        }
+      }
+    },
+    "Sage & Charcoal" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šalvěj a uhel"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šalvia a uhlie"
           }
         }
       }
@@ -98,6 +251,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zobrazí aktuálnu kartičku z tvojho balíčka."
+          }
+        }
+      }
+    },
+    "Style" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Styl"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Štýl"
+          }
+        }
+      }
+    },
+    "Terracotta" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terakota"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terakota"
           }
         }
       }
