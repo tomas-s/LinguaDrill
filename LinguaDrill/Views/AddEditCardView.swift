@@ -18,10 +18,14 @@ struct AddEditCardView: View {
         store.decks.first { $0.id == deckId }
     }
 
+    private var duplicateDecks: [Deck] {
+        store.decksContaining(phrase: phrase)
+    }
+
     var body: some View {
         NavigationStack {
             Form {
-                Section("Phrase") {
+                Section {
                     HStack(alignment: .center) {
                         TextField("Phrase", text: $phrase)
                             .textInputAutocapitalization(.never)
@@ -38,6 +42,16 @@ struct AddEditCardView: View {
                             .font(.caption)
                             .foregroundStyle(phrase.count >= phraseLimit ? .red : .secondary)
                             .monospacedDigit()
+                    }
+                } header: {
+                    Text("Phrase")
+                } footer: {
+                    if !duplicateDecks.isEmpty {
+                        Label(
+                            "Already in: \(duplicateDecks.map(\.name).joined(separator: ", "))",
+                            systemImage: "exclamationmark.triangle.fill"
+                        )
+                        .foregroundStyle(.orange)
                     }
                 }
                 Section("Translation / Definition") {

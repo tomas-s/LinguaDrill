@@ -51,4 +51,11 @@ final class DeckStore: ObservableObject {
         decks[index] = deck
         save()
     }
+
+    /// Decks that already have a card with this phrase, in list order, each once.
+    func decksContaining(phrase: String) -> [Deck] {
+        decks.filter { deck in
+            deck.cards.contains { $0.phrase.matchesPhrase(phrase) }
+        }
+    }
 }

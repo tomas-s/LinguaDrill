@@ -187,6 +187,24 @@
         }
       }
     },
+    "Already in: %@" : {
+      "comment" : "Warning under the phrase field when the phrase already exists in these decks.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Už je v: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Už je v: %@"
+          }
+        }
+      }
+    },
     "App Language" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -507,7 +525,6 @@
       }
     },
     "Phrase" : {
-      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
