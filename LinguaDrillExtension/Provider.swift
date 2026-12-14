@@ -3,17 +3,23 @@ import Foundation
 
 struct FlashEntry: TimelineEntry {
     let date: Date
-    let phrase: String
-    let translation: String
+    /// Shown large on top: the phrase, or the translation when the phrase is the hidden part.
+    let question: String
+    /// Shown below the question once revealed.
+    let answer: String
     let isEmpty: Bool
+    /// The answer is replaced by "?" until the user taps the widget.
+    var isHidden: Bool = false
+    /// Passed to `RevealCardIntent` when the user taps a hidden card.
+    var revealKey: String = ""
     var style: WidgetStyle = .classic
 
     static func empty(at date: Date, style: WidgetStyle = .classic) -> FlashEntry {
-        FlashEntry(date: date, phrase: "", translation: "", isEmpty: true, style: style)
+        FlashEntry(date: date, question: "", answer: "", isEmpty: true, style: style)
     }
 
     static func placeholder(style: WidgetStyle = .classic) -> FlashEntry {
-        FlashEntry(date: .now, phrase: "hands-on", translation: "praktický", isEmpty: false, style: style)
+        FlashEntry(date: .now, question: "hands-on", answer: "praktický", isEmpty: false, style: style)
     }
 }
 
@@ -24,6 +30,8 @@ struct CardTimeline {
 
     let surface: WidgetSurface
     var style: WidgetStyle = .classic
+    /// Quiz modes apply to the home screen only; the lock screen always shows all.
+    var mode: WidgetMode = .showAll
 
     func snapshot() -> FlashEntry {
         let cards = activeCards()
@@ -32,7 +40,7 @@ struct CardTimeline {
         guard let index = schedule.cardIndex(at: now, surface: surface, synced: WidgetSettings.syncLockAndHome) else {
             return .empty(at: now, style: style)
         }
-        return entry(for: cards[index], at: now)
+        return entry(for: cards[index], slot: schedule.slot(at: now), schedule: schedule, at: now)
     }
 
     func timeline() -> Timeline<FlashEntry> {
@@ -54,8 +62,9 @@ struct CardTimeline {
 
         // The first entry starts now; the rest start at their slot boundaries.
         let entries = indices.enumerated().map { offset, index in
-            let date = offset == 0 ? now : schedule.startDate(ofSlot: firstSlot + offset)
-            return entry(for: cards[index], at: date)
+            let slot = firstSlot + offset
+            let date = offset == 0 ? now : schedule.startDate(ofSlot: slot)
+            return entry(for: cards[index], slot: slot, schedule: schedule, at: date)
         }
         let reload = schedule.startDate(ofSlot: firstSlot + count)
         return Timeline(entries: entries, policy: .after(reload))
@@ -70,8 +79,23 @@ struct CardTimeline {
         )
     }
 
-    private func entry(for card: Card, at date: Date) -> FlashEntry {
-        FlashEntry(date: date, phrase: card.phrase, translation: card.translation, isEmpty: false, style: style)
+    private func entry(for card: Card, slot: Int, schedule: RotationSchedule, at date: Date) -> FlashEntry {
+        let hidesPhrase: Bool
+        switch mode {
+        case .showAll, .hideTranslation: hidesPhrase = false
+        case .hidePhrase: hidesPhrase = true
+        case .random: hidesPhrase = schedule.hidesPhrase(atSlot: slot)
+        }
+        let key = WidgetSettings.revealKey(forSlot: slot)
+        return FlashEntry(
+            date: date,
+            question: hidesPhrase ? card.translation : card.phrase,
+            answer: hidesPhrase ? card.phrase : card.translation,
+            isEmpty: false,
+            isHidden: mode != .showAll && key != WidgetSettings.revealedKey,
+            revealKey: key,
+            style: style
+        )
     }
 
     private func activeCards() -> [Card] {
@@ -87,11 +111,11 @@ struct HomeProvider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: StyleConfigurationIntent, in context: Context) async -> FlashEntry {
-        CardTimeline(surface: .home, style: configuration.style).snapshot()
+        CardTimeline(surface: .home, style: configuration.style, mode: configuration.mode).snapshot()
     }
 
     func timeline(for configuration: StyleConfigurationIntent, in context: Context) async -> Timeline<FlashEntry> {
-        CardTimeline(surface: .home, style: configuration.style).timeline()
+        CardTimeline(surface: .home, style: configuration.style, mode: configuration.mode).timeline()
     }
 }
 

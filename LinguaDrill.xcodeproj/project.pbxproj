@@ -31,10 +31,12 @@
 		B3E730CE40B6C36A40AD8A12 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C214FF19AD3A63F5446F80C1 /* ContentView.swift */; };
 		B9E1DF7C8DA4A302BF05EA23 /* Provider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA6A304A03C58E0CC2D1AF3 /* Provider.swift */; };
 		BC0556D92D0DC5C0AEC519CA /* LinguaDrillShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BCA660F9FBF92A1F27A3C4 /* LinguaDrillShortcuts.swift */; };
+		CE771CBDA6E3206251EF0E24 /* RevealCardIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DFE3F6672E507D0E23C39C /* RevealCardIntent.swift */; };
 		D0C2CF74C493DA005692FE50 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563764279557FA249A769549 /* Card.swift */; };
 		D14004E32DBFB22158118486 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F3F8F2AE9C2EA4C0911F0A03 /* WidgetKit.framework */; };
 		D2B3566673475742AD7180E1 /* AddCardIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702EED5554C6B349AEDCFA8E /* AddCardIntent.swift */; };
 		D44D48AF3A6D831934B4444B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E04A8D6FDD13876ACA80EC2 /* SettingsView.swift */; };
+		D4513CBA0D6C343E8433F852 /* RevealCardIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DFE3F6672E507D0E23C39C /* RevealCardIntent.swift */; };
 		DAB8F2A86866EBC715C48AE6 /* LinguaDrillEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F2610BEDC5134C86CCD2D75 /* LinguaDrillEntryView.swift */; };
 		E236431CF1D7BE0113EA8674 /* LinguaDrillExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5920FA9ACBF3A9DAA65A10AE /* LinguaDrillExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		EA12E27A0875207B144E3479 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5F849543273158A031E53F /* Deck.swift */; };
@@ -96,6 +98,7 @@
 		CC233F102CC27AC936F5C5FE /* RotationSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotationSchedule.swift; sourceTree = "<group>"; };
 		E7BCA660F9FBF92A1F27A3C4 /* LinguaDrillShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinguaDrillShortcuts.swift; sourceTree = "<group>"; };
 		F15D5BAED8D6FC40D03FDAB9 /* LinguaDrill.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LinguaDrill.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1DFE3F6672E507D0E23C39C /* RevealCardIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevealCardIntent.swift; sourceTree = "<group>"; };
 		F3F8F2AE9C2EA4C0911F0A03 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		FFA6A304A03C58E0CC2D1AF3 /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -134,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				702EED5554C6B349AEDCFA8E /* AddCardIntent.swift */,
+				F1DFE3F6672E507D0E23C39C /* RevealCardIntent.swift */,
 			);
 			path = Intents;
 			sourceTree = "<group>";
@@ -345,6 +349,7 @@
 				9115B91800D3722F1483358D /* LinguaDrillBundle.swift in Sources */,
 				DAB8F2A86866EBC715C48AE6 /* LinguaDrillEntryView.swift in Sources */,
 				B9E1DF7C8DA4A302BF05EA23 /* Provider.swift in Sources */,
+				D4513CBA0D6C343E8433F852 /* RevealCardIntent.swift in Sources */,
 				45480BB6C9C68F2C91CE67A3 /* RotationSchedule.swift in Sources */,
 				4F6B0528ABE0951FB48FD7DB /* WidgetSettings.swift in Sources */,
 				2183A37B6E700BB1D2B40951 /* WidgetStyle.swift in Sources */,
@@ -367,6 +372,7 @@
 				2AD44FE25212AE500F514C55 /* LinguaDrillApp.swift in Sources */,
 				BC0556D92D0DC5C0AEC519CA /* LinguaDrillShortcuts.swift in Sources */,
 				7A0BE81701A02BAD651BB3D1 /* QuickAddCardView.swift in Sources */,
+				CE771CBDA6E3206251EF0E24 /* RevealCardIntent.swift in Sources */,
 				3ED04EE15CE5763C3F6F1C63 /* RotationSchedule.swift in Sources */,
 				D44D48AF3A6D831934B4444B /* SettingsView.swift in Sources */,
 				75D22FC0DE37344181596C3B /* WidgetSettings.swift in Sources */,

@@ -51,11 +51,33 @@ enum WidgetStyle: String, AppEnum {
     var text: Color { Color(hex: palette.text) }
 }
 
+/// What a home screen widget hides until the user taps it.
+enum WidgetMode: String, AppEnum {
+    case showAll
+    case hideTranslation
+    case hidePhrase
+    case random
+
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Mode"
+
+    static var caseDisplayRepresentations: [WidgetMode: DisplayRepresentation] = [
+        .showAll: "Show all",
+        .hideTranslation: "Hide translation",
+        .hidePhrase: "Hide phrase",
+        .random: "Random",
+    ]
+}
+
+/// Home screen widget configuration. The type name stays the same so that
+/// widgets placed earlier keep their style and get the default mode.
 struct StyleConfigurationIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Style"
 
     @Parameter(title: "Style", default: .classic)
     var style: WidgetStyle
+
+    @Parameter(title: "Mode", default: .showAll)
+    var mode: WidgetMode
 }
 
 private extension Color {

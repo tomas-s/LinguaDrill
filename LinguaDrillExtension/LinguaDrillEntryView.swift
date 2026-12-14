@@ -29,12 +29,12 @@ private struct LockScreenView: View {
                 .multilineTextAlignment(.center)
         } else {
             VStack(alignment: .leading, spacing: 3) {
-                Text(entry.phrase)
+                Text(entry.question)
                     .font(.title)
                     .fontWeight(.semibold)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                Text(entry.translation)
+                Text(entry.answer)
                     .font(.caption)
                     .fontWeight(.medium)
                     .foregroundStyle(.secondary)
@@ -52,6 +52,20 @@ private struct HomeScreenView: View {
     private var textColor: Color { entry.style.text }
 
     var body: some View {
+        if entry.isHidden && !entry.isEmpty {
+            // The whole widget reveals the answer. Once revealed the entry has
+            // no button, so a tap opens the app as before.
+            Button(intent: RevealCardIntent(key: entry.revealKey)) {
+                content
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
         Group {
             if entry.isEmpty {
                 Text("Select a deck in the app")
@@ -59,15 +73,18 @@ private struct HomeScreenView: View {
                     .foregroundStyle(textColor)
             } else {
                 VStack(spacing: isSmall ? 10 : 14) {
-                    Text(entry.phrase)
+                    Text(entry.question)
                         .font(.custom("AvenirNext-HeavyItalic", size: isSmall ? 26 : 34))
                         .textCase(.uppercase)
                         .lineLimit(isSmall ? 3 : 2)
                         .minimumScaleFactor(0.4)
-                    Text(entry.translation)
+                    // "?" uses the answer's font and color and has no shape of
+                    // its own, so it gives away nothing about the hidden text.
+                    Text(entry.isHidden ? "?" : entry.answer)
                         .font(.custom("AvenirNext-Italic", size: isSmall ? 15 : 19))
                         .lineLimit(2)
                         .minimumScaleFactor(0.6)
+                        .contentTransition(.opacity)
                 }
                 .foregroundStyle(textColor)
             }

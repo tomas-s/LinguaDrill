@@ -70,6 +70,20 @@ enum WidgetSettings {
         rotationStart = .now
     }
 
+    /// The card whose hidden answer the user revealed on a quiz widget, as
+    /// built by `revealKey(forSlot:)`. Nil until the first reveal.
+    static var revealedKey: String? {
+        get { defaults.string(forKey: "revealedKey") }
+        set { defaults.set(newValue, forKey: "revealedKey") }
+    }
+
+    /// Identifies one slot of the current rotation. Slots restart from 0 in
+    /// every new rotation, so the key includes the rotation's seed and start:
+    /// a reveal from an older rotation never matches a card of a newer one.
+    static func revealKey(forSlot slot: Int) -> String {
+        "\(rotationSeed):\(rotationStart.timeIntervalSinceReferenceDate):\(slot)"
+    }
+
     /// Whether lock screen and home screen widgets show the same card.
     static var syncLockAndHome: Bool {
         get { defaults.object(forKey: "syncLockAndHome") as? Bool ?? true }

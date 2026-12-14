@@ -58,6 +58,18 @@ struct RotationSchedule {
         cardIndices(fromSlot: slot(at: date), count: 1, surface: surface, synced: synced).first
     }
 
+    /// Whether a "Random" quiz widget hides the phrase (rather than the
+    /// translation) in `slot`. Fixed per slot, so reloads never flip it, and
+    /// independent of the card order thanks to its own salt.
+    func hidesPhrase(atSlot slot: Int) -> Bool {
+        var generator = SplitMix64(
+            seed: seed
+                ^ (UInt64(max(0, slot)) &* 0x9E37_79B9_7F4A_7C15)
+                ^ 0x5DEE_CE66_D1CE_4E5B
+        )
+        return generator.next() & 1 == 1
+    }
+
     /// Card indices for `count` consecutive slots starting at `fromSlot`.
     func cardIndices(fromSlot: Int, count: Int, surface: WidgetSurface, synced: Bool) -> [Int] {
         let n = cardCount

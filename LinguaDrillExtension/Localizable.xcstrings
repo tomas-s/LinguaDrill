@@ -103,6 +103,40 @@
         }
       }
     },
+    "Hide phrase" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skrýt frázi"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryť frázu"
+          }
+        }
+      }
+    },
+    "Hide translation" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skrýt překlad"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryť preklad"
+          }
+        }
+      }
+    },
     "Ivory & Ink" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -171,6 +205,23 @@
         }
       }
     },
+    "Mode" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Režim"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Režim"
+          }
+        }
+      }
+    },
     "Navy & Gold" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -205,6 +256,23 @@
         }
       }
     },
+    "Random" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhodně"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náhodne"
+          }
+        }
+      }
+    },
     "Sage & Charcoal" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -234,6 +302,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vyber balíček v aplikácii"
+          }
+        }
+      }
+    },
+    "Show all" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit vše"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť všetko"
           }
         }
       }
