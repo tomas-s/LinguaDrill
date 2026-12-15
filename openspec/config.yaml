@@ -1,5 +1,11 @@
 schema: spec-driven
 
+context: |
+  Testing and verification run only on a real, connected iOS device. Never use the iOS Simulator.
+  - Build checks use `xcodebuild -scheme LinguaDrill -destination 'generic/platform=iOS' build`, never an iOS Simulator destination.
+  - Manual checks are written as "Overiť na pripojenom zariadení …", never "v simulátore".
+  - The user performs manual checks on the device. A manual-check task is marked done only after the user confirms it.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
