@@ -8,7 +8,7 @@ struct FlashEntry: TimelineEntry {
     /// Shown below the question once revealed.
     let answer: String
     let isEmpty: Bool
-    /// The answer is replaced by "?" until the user taps the widget.
+    /// The answer is veiled by a blurred capsule until the user taps the widget.
     var isHidden: Bool = false
     /// Passed to `RevealCardIntent` when the user taps a hidden card.
     var revealKey: String = ""

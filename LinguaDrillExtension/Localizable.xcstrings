@@ -103,6 +103,22 @@
         }
       }
     },
+    "Hidden answer" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skrytá odpověď"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skrytá odpoveď"
+          }
+        }
+      }
+    },
     "Hide phrase" : {
       "extractionState" : "stale",
       "localizations" : {

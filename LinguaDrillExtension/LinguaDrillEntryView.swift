@@ -88,13 +88,18 @@ private struct HomeScreenView: View {
                         .textCase(.uppercase)
                         .lineLimit(questionLines)
                         .minimumScaleFactor(0.4)
-                    // "?" uses the answer's font and color and has no shape of
-                    // its own, so it gives away nothing about the hidden text.
-                    Text(entry.isHidden ? "?" : entry.answer)
-                        .font(.custom("AvenirNext-Italic", size: isSmall ? 15 : 19))
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.6)
-                        .contentTransition(.opacity)
+                    // The veiled answer never sees the answer, so its size and
+                    // content give away nothing about the hidden text.
+                    if entry.isHidden {
+                        VeiledAnswer(isSmall: isSmall, color: textColor)
+                            .transition(.opacity)
+                    } else {
+                        Text(entry.answer)
+                            .font(.custom("AvenirNext-Italic", size: isSmall ? 15 : 19))
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.6)
+                            .transition(.opacity)
+                    }
                     if let sample = entry.sample {
                         Text(sample)
                             .font(.custom("AvenirNext-Italic", size: isSmall ? 11 : 14))
@@ -108,5 +113,43 @@ private struct HomeScreenView: View {
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+/// Stands in for a hidden answer: a capsule of fixed size holding a blurred
+/// decoy text. It takes no answer, so nothing about the answer can leak.
+private struct VeiledAnswer: View {
+    let isSmall: Bool
+    let color: Color
+
+    @Environment(\.widgetRenderingMode) private var renderingMode
+
+    /// Never shown readable; it only gives the blur the texture of words.
+    private static let decoy = "hidden word"
+
+    private var size: CGSize { isSmall ? CGSize(width: 92, height: 24) : CGSize(width: 124, height: 30) }
+
+    var body: some View {
+        Group {
+            if renderingMode == .fullColor {
+                ZStack {
+                    Capsule().fill(color.opacity(0.10))
+                    Text(verbatim: Self.decoy)
+                        .font(.custom("AvenirNext-Italic", size: isSmall ? 15 : 19))
+                        .foregroundStyle(color.opacity(0.85))
+                        .lineLimit(1)
+                        .fixedSize()
+                        .blur(radius: 3.5)
+                }
+            } else {
+                // Tinted and clear home screens draw in one color, where the
+                // blur would smear into a blot; an empty capsule reads better.
+                Capsule().fill(color.opacity(0.25))
+            }
+        }
+        .frame(width: size.width, height: size.height)
+        .clipShape(Capsule())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Hidden answer"))
     }
 }
