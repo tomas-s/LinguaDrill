@@ -53,9 +53,11 @@ final class DeckStore: ObservableObject {
     }
 
     /// Decks that already have a card with this phrase, in list order, each once.
-    func decksContaining(phrase: String) -> [Deck] {
+    /// A card whose id is `excluding` does not count, so a card being edited
+    /// never matches itself.
+    func decksContaining(phrase: String, excluding cardId: UUID? = nil) -> [Deck] {
         decks.filter { deck in
-            deck.cards.contains { $0.phrase.matchesPhrase(phrase) }
+            deck.cards.contains { $0.id != cardId && $0.phrase.matchesPhrase(phrase) }
         }
     }
 }

@@ -22,6 +22,7 @@
 		75D22FC0DE37344181596C3B /* WidgetSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E71EE1C5370A78086C6CF0 /* WidgetSettings.swift */; };
 		7A0BE81701A02BAD651BB3D1 /* QuickAddCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB44A4F9C994E583B8AB660 /* QuickAddCardView.swift */; };
 		7B0EBCAE480726580F175A7C /* DeckDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2752DB0F3F5629EAA1CA3C0 /* DeckDetailView.swift */; };
+		7CC70ADD951C2CFA0F372A12 /* CardPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0676232E657665C83D7D9B5F /* CardPreviewView.swift */; };
 		858A4ADA5A5AD91F46C72C86 /* DeckStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0299763C1BC4EEC4749A65 /* DeckStore.swift */; };
 		86E207558E7EE2D71B3D49B1 /* AddCardIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702EED5554C6B349AEDCFA8E /* AddCardIntent.swift */; };
 		9115B91800D3722F1483358D /* LinguaDrillBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C6EC069DD5DB01F880BB969 /* LinguaDrillBundle.swift */; };
@@ -70,6 +71,7 @@
 
 /* Begin PBXFileReference section */
 		005735C80A055D3339227301 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		0676232E657665C83D7D9B5F /* CardPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardPreviewView.swift; sourceTree = "<group>"; };
 		1A31BBC68A07D38ECA63AEF9 /* WidgetStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStyle.swift; sourceTree = "<group>"; };
 		2BC86A7FF9A20FB7B0548CB6 /* AddEditDeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditDeckView.swift; sourceTree = "<group>"; };
 		33C49BEEECF9B9E219F0CD83 /* AddCardControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardControl.swift; sourceTree = "<group>"; };
@@ -171,6 +173,7 @@
 			children = (
 				7DCC57ECC1839755D347604D /* AddEditCardView.swift */,
 				2BC86A7FF9A20FB7B0548CB6 /* AddEditDeckView.swift */,
+				0676232E657665C83D7D9B5F /* CardPreviewView.swift */,
 				C214FF19AD3A63F5446F80C1 /* ContentView.swift */,
 				B2752DB0F3F5629EAA1CA3C0 /* DeckDetailView.swift */,
 				93424573C5F041BE660AB0FB /* DeckListView.swift */,
@@ -364,6 +367,7 @@
 				019833D4185E17F2DDE3F5E3 /* AddEditCardView.swift in Sources */,
 				3CBC803AC89A3C744F7BB925 /* AddEditDeckView.swift in Sources */,
 				D0C2CF74C493DA005692FE50 /* Card.swift in Sources */,
+				7CC70ADD951C2CFA0F372A12 /* CardPreviewView.swift in Sources */,
 				B3E730CE40B6C36A40AD8A12 /* ContentView.swift in Sources */,
 				02E5B57B57B0F93F333E1A08 /* Deck.swift in Sources */,
 				7B0EBCAE480726580F175A7C /* DeckDetailView.swift in Sources */,
